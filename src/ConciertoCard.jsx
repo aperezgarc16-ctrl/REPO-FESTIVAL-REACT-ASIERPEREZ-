@@ -1,8 +1,10 @@
-
+import {useState} from "react"
 function ConciertoCard({ concierto, onSeleccionar }) {
   const handleClick = () => {
     onSeleccionar(concierto);
   };
+
+  const[numeroClics, setNumeroClics] = useState(0);
 
   return (
     <article className="tarjeta">
@@ -12,7 +14,15 @@ function ConciertoCard({ concierto, onSeleccionar }) {
       <button type="button" onClick={handleClick}>
         Marcar interés
       </button>
+      <button onClick={(ev)=>{
+
+        console.log(ev)
+        setNumeroClics(numeroClics+1)
+      
+      }} >Hacer click</button>
     </article>
+
+
   );
 }
 
